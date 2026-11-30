@@ -227,13 +227,12 @@ void printBoard(Board *b, int L, int C){
 void invalidatePlay(Board* b, int L, int C, int play[], int numplay) {
   int i, j, line = play[0], col = play[1];
 
-  /* Mark the entire column (L cells) and row (C cells) as blocked */
   for (i = 0; i < L; i++)
     if (b->board[i][col] == 0)
-      b->board[i][col] = -numplay; /* Mark column */
+      b->board[i][col] = -numplay; /* coluna */
   for (j = 0; j < C; j++)
     if (b->board[line][j] == 0)
-      b->board[line][j] = -numplay; /* Mark row */
+      b->board[line][j] = -numplay; /* linha */
 
   /* Mark diagonals */
   for (i = line + 1, j = col + 1; i < L && j < C; i++, j++) {
